@@ -1,167 +1,161 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#29251f">
-<title>WAHII CV MAKER | Professional CV Builder</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#25231f">
+<title>WAHII CV MAKER</title>
 <style>
-:root{--ink:#27241f;--muted:#777168;--paper:#f7f4ee;--gold:#b28a50;--line:#e8e1d5;--white:#fff}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:12px 17px;font-weight:700}.primary{background:#29251f;color:white}.gold{background:var(--gold);color:white}.soft{background:#eee8dc;color:#39342c}.top{background:#26231e;color:white;padding:23px 18px;text-align:center}.brand{font-family:Georgia,serif;letter-spacing:3px;color:#e4c99d;font-size:25px;font-weight:bold}.top p{color:#ddd5c8;margin:8px 0 0;font-size:13px}.wrap{max-width:1180px;margin:auto;padding:24px 17px 60px}.intro{text-align:center;margin:10px auto 25px}.intro h1{font: bold clamp(25px,4vw,38px) Georgia,serif;margin:0 0 9px}.intro p{color:var(--muted);margin:0}.section-title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:26px 0 15px}.section-title h2{font: bold 23px Georgia,serif;margin:0}.section-title span{font-size:12px;color:var(--muted)}.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.template-card{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 5px 18px #3027190b;transition:.2s}.template-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #30271918}.thumb{background:#eae5dc;padding:13px 16px 0;min-height:270px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}.mini{width:100%;max-width:205px;height:255px;background:white;box-shadow:0 3px 12px #0002;overflow:hidden;transform-origin:top center;pointer-events:none}.card-info{padding:12px 13px 14px}.card-info strong{display:block;font-size:14px}.card-info small{display:block;color:var(--muted);margin:5px 0 10px;font-size:11px;min-height:27px}.card-info button{width:100%;padding:10px;font-size:12px}.sample{height:100%;padding:14px 12px;color:#25231f;font-family:Arial,sans-serif;font-size:6px;line-height:1.45;overflow:hidden}.sample .s-name{font-weight:800;font-size:15px;line-height:1.1;margin:0 0 4px}.sample .s-role{font-size:7px;letter-spacing:1px;color:#967343;margin-bottom:6px}.sample .s-contact{font-size:5.5px;color:#666;margin-bottom:9px}.sample .s-sec{margin:8px 0}.sample .s-sec b{display:block;font-size:7px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #cbb58f;padding-bottom:3px;margin-bottom:4px}.sample .s-line{height:3px;background:#ddd8cf;margin:3px 0;border-radius:2px}.sample .s-line.short{width:62%}.sample .s-line.mid{width:82%}.sample .s-photo{width:39px;height:43px;background:#e8dfd0;border-radius:3px;float:right;margin:0 0 6px 8px}.sample .s-side{background:#eee8dc;padding:9px;min-height:100%}.sample .s-two{display:grid;grid-template-columns:34% 1fr;gap:9px}.sample .s-two.right{grid-template-columns:1fr 34%}.sample .s-two.right .s-side{order:2}.sample .s-center{text-align:center}.sample .s-center .s-photo{float:none;display:block;margin:0 auto 7px;border-radius:50%}.sample .s-dark{background:#28251f;color:#fff;padding:10px;margin:-14px -12px 10px}.sample .s-dark .s-role,.sample .s-dark .s-contact{color:#e6d0a9}.sample .s-accent{border-left:5px solid #b28a50;padding-left:8px}.sample .s-band{background:#eee8dc;padding:8px;margin:0 -12px 8px}.sample .s-serif{font-family:Georgia,serif}.sample .s-serif .s-name{font-family:Georgia,serif}.sample .s-rule{border-top:3px double #9c7b4d;padding-top:7px}.sample .s-box{border:1px solid #c9b48e;padding:8px}.sample .s-green{--ac:#687a68}.sample .s-green .s-sec b{color:#687a68;border-color:#9aa996}.sample .s-rust{--ac:#a35e43}.sample .s-rust .s-sec b{color:#a35e43;border-color:#c68a70}.sample .s-plum{--ac:#796078}.sample .s-plum .s-sec b{color:#796078;border-color:#aa93a8}.sample .s-blue{--ac:#526777}.sample .s-blue .s-sec b{color:#526777;border-color:#8da0ad}.sample .s-lineaccent{border-left:3px solid var(--ac,#b28a50);padding-left:7px}.sample .s-label{display:inline-block;background:#eee8dc;padding:3px 5px;margin:2px;border-radius:2px}.sample .s-number{font-size:24px;font-family:Georgia,serif;color:#b28a50;float:right}.sample .s-topline{border-top:5px solid #29251f;margin:-14px -12px 10px;padding:10px 12px 0}.sample .s-photo-circle{width:42px;height:42px;border-radius:50%;background:#e8dfd0;float:right;margin-left:7px}.sample .s-photo-square{width:42px;height:48px;background:#e8dfd0;float:right;margin-left:7px}.sample .s-two .s-photo-square,.sample .s-two .s-photo-circle{float:none;display:block;margin:0 auto 8px}
-footer{text-align:center;padding:24px;color:#8b8478;font-size:12px}
-.hidden{display:none!important}
-#sampleView{display:none}.sample-actions{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:8px 0 18px}.sample-large-wrap{background:#eae5dc;padding:24px;border-radius:14px;overflow:auto}.sample-large{max-width:720px;min-height:850px;margin:auto;background:#fff;padding:48px;box-shadow:0 5px 24px #0002;font-size:13px;line-height:1.6}.sample-large .s-name{font-size:30px;margin-bottom:8px}.sample-large .s-role{font-size:13px;margin-bottom:10px}.sample-large .s-contact{font-size:11px;margin-bottom:18px}.sample-large .s-sec{margin:24px 0}.sample-large .s-sec b{font-size:13px;padding-bottom:7px;margin-bottom:9px}.sample-large .s-line{height:7px;margin:7px 0}.sample-large .s-line.short{width:62%}.sample-large .s-photo-square,.sample-large .s-photo-circle{width:100px;height:115px}.sample-large .s-photo-circle{border-radius:50%}.sample-large .s-dark{margin:-48px -48px 25px;padding:35px}.sample-large .s-band{margin:-48px -48px 24px;padding:30px}.sample-large .s-topline{margin:-48px -48px 25px;padding:30px 48px 0}.sample-large .s-side{padding:22px}.sample-large .s-two{gap:22px}.sample-large .s-label{padding:7px 10px;margin:4px}.sample-large .s-rule{padding-top:16px}
-@media(max-width:620px){.sample-large{padding:24px;min-height:680px}.sample-large .s-dark{margin:-24px -24px 20px;padding:22px}.sample-large .s-band{margin:-24px -24px 20px;padding:20px}.sample-large .s-topline{margin:-24px -24px 20px;padding:20px 24px 0}.sample-large .s-name{font-size:23px}}
-#editorView{display:none} .toolbar{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.toolbar h2{font: bold 24px Georgia,serif;margin:0}.editor-grid{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);gap:18px;align-items:start}.formbox,.previewbox{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.formbox h3,.previewbox h3{font: bold 19px Georgia,serif;margin:0 0 14px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.field input,.field textarea{width:100%;border:1px solid #ddd5c8;border-radius:8px;padding:11px;background:#fff;color:#29251f}.field textarea{min-height:65px;resize:vertical}.field input:focus,.field textarea:focus{outline:2px solid #d9c39f;border-color:#b28a50}.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:11px;color:var(--muted);margin-top:4px}.photo-row{display:flex;gap:12px;align-items:center}.photo-thumb{width:62px;height:62px;border-radius:9px;object-fit:cover;background:#eee8dc;border:1px solid var(--line);display:none}.cv-paper{background:white;min-height:650px;width:100%;max-width:690px;margin:0 auto;padding:36px;box-shadow:0 4px 22px #30271917;color:#27241f;overflow-wrap:anywhere}.cv-paper .cv-name{font: bold 30px Georgia,serif;margin:0 0 5px}.cv-paper .cv-role{font-size:13px;color:#987344;margin:0 0 8px}.cv-paper .cv-contact{font-size:11px;color:#70695f;line-height:1.6}.cv-paper .cv-photo{width:105px;height:120px;object-fit:cover;float:right;margin:0 0 12px 18px;border-radius:5px;display:none}.cv-paper .cv-sec{margin:22px 0 0;clear:both}.cv-paper .cv-sec h4{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid #cbb58f;padding-bottom:6px;margin:0 0 8px;color:#987344}.cv-paper .cv-sec p{white-space:pre-line;font-size:12px;line-height:1.65;margin:0}.cv-paper .cv-empty{color:#aaa;font-style:italic}.cv-paper .cv-head{border-bottom:2px solid #b28a50;padding-bottom:17px;min-height:90px}.cv-paper .cv-body{display:block}
-.cv-paper.layout-2{border-top:10px solid #b28a50}.cv-paper.layout-3 .cv-head{text-align:center}.cv-paper.layout-3 .cv-photo{float:none;display:block;margin:0 auto 12px;border-radius:50%}.cv-paper.layout-3 .cv-head{padding-bottom:20px}.cv-paper.layout-4{font-family:Georgia,serif;border:7px double #c5a66f}.cv-paper.layout-5 .cv-head{background:#29251f;color:white;padding:22px;margin:-36px -36px 20px}.cv-paper.layout-5 .cv-role,.cv-paper.layout-5 .cv-contact{color:#e6d0a9}.cv-paper.layout-6{border-left:13px solid #b28a50}.cv-paper.layout-7 .cv-sec h4{border-bottom:3px double #29251f;color:#29251f}.cv-paper.layout-8{border-top:5px solid #29251f}.cv-paper.layout-9 .cv-name{letter-spacing:2px;text-transform:uppercase}.cv-paper.layout-10{background:#fffdf8;font-family:Georgia,serif}.cv-paper.layout-11 .cv-head{background:#eee8dc;padding:18px}.cv-paper.layout-12{border-right:12px solid #b28a50}.cv-paper.layout-13 .cv-name{font: bold 34px Georgia,serif}.cv-paper.layout-14{border:1px solid #b28a50;border-radius:16px}.cv-paper.layout-15 .cv-sec h4{background:#eee8dc;padding:8px;border:0}.cv-paper.layout-16{border-top:12px solid #75634b;font-family:Georgia,serif}.cv-paper.layout-17 .cv-head{border-bottom:5px solid #29251f}.cv-paper.layout-18{background:#fbf8f1;border-left:5px solid #8c7455}.cv-paper.layout-19 .cv-head{display:flex;flex-direction:column-reverse;align-items:flex-start}.cv-paper.layout-19 .cv-photo{float:none;margin:0 0 12px}.cv-paper.layout-20{border:5px solid #29251f;outline:2px solid #b28a50;outline-offset:-11px;padding:48px}
-@media(max-width:900px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.editor-grid{grid-template-columns:1fr}.previewbox{order:2}}
-@media(max-width:620px){.wrap{padding:18px 11px 40px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{min-height:225px;padding:10px 9px 0}.mini{height:210px}.sample{padding:11px 9px}.sample .s-dark{margin:-11px -9px 8px}.sample .s-band{margin:0 -9px 8px}.section-title h2{font-size:20px}.editor-grid{gap:12px}.formbox,.previewbox{padding:13px}.cv-paper{padding:22px;min-height:550px}.cv-paper.layout-5 .cv-head{margin:-22px -22px 18px}.cv-paper.layout-20{padding:32px}.cv-paper .cv-name{font-size:24px}.two-fields{grid-template-columns:1fr}.top{padding:18px 12px}}
-@media print{body{background:#fff}.top,#galleryView,.formbox,.toolbar,.previewbox>h3,.no-print,footer{display:none!important}#editorView{display:block!important}.wrap{padding:0;max-width:none}.editor-grid{display:block}.previewbox{border:0;padding:0}.cv-paper{box-shadow:none;max-width:none;min-height:0;margin:0;padding:25mm 20mm}}
+:root{--ink:#25231f;--muted:#756f65;--paper:#f6f3ed;--line:#e6dfd3;--gold:#ad8750}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,sans-serif}button,input,textarea{font:inherit}button{border:0;border-radius:9px;padding:12px 16px;font-weight:700;cursor:pointer}.primary{background:#28251f;color:#fff}.gold{background:#ad8750;color:white}.light{background:#eee8dc;color:#312d27}.top{background:#25231f;color:#fff;text-align:center;padding:22px 12px}.brand{font: bold 26px Georgia,serif;letter-spacing:3px;color:#e3c99e}.top p{font-size:12px;color:#d8d0c4;margin:7px 0 0}.wrap{max-width:1200px;margin:auto;padding:24px 16px 60px}.intro{text-align:center;margin:10px auto 28px}.intro h1{font: bold clamp(25px,4vw,38px) Georgia,serif;margin:0 0 9px}.intro p{color:var(--muted);margin:0}.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:20px 0 14px}.bar h2{font: bold 23px Georgia,serif;margin:0}.bar small{color:var(--muted)}.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.card{background:#fff;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 5px 18px #2820150c}.thumb{height:285px;background:#e9e3d8;padding:13px;display:flex;justify-content:center;overflow:hidden}.thumb .cv{width:100%;max-width:205px;height:260px;min-height:260px;padding:12px!important;overflow:hidden;box-shadow:0 3px 12px #0002;pointer-events:none}.cardinfo{padding:12px}.cardinfo b{font-size:14px}.cardinfo p{font-size:11px;color:var(--muted);min-height:28px;margin:5px 0 10px}.cardinfo button{width:100%;font-size:12px}.view{display:none}.actionbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:5px 0 17px}.actionbar h2{font: bold 23px Georgia,serif;margin:0}.sample-stage{background:#e9e3d8;padding:22px;border-radius:14px;overflow:auto}.sample-stage .cv{max-width:760px;margin:auto;min-height:980px;box-shadow:0 6px 26px #0002}.editor-grid{display:grid;grid-template-columns:minmax(280px,.78fr) minmax(0,1.22fr);gap:18px;align-items:start}.formbox,.livebox{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}.formbox h3,.livebox h3{font: bold 20px Georgia,serif;margin:0 0 12px}.hint{font-size:11px;color:var(--muted);line-height:1.5}.field{margin:0 0 12px}.field label{display:block;font-size:12px;font-weight:700;margin:0 0 5px}.field input,.field textarea{width:100%;border:1px solid #dcd4c7;border-radius:8px;padding:11px;background:#fff}.field textarea{min-height:62px;resize:vertical}.field input:focus,.field textarea:focus{outline:2px solid #d9c39f}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.photo-line{display:flex;align-items:center;gap:10px}.photo-thumb{width:56px;height:56px;object-fit:cover;border-radius:8px;display:none;background:#eee}.preview-own{background:#e9e3d8;padding:20px;border-radius:12px;overflow:auto}.preview-own .cv{max-width:760px;margin:auto;min-height:980px;box-shadow:0 5px 22px #0002}.preview-instruction{text-align:center;color:var(--muted);font-size:12px;margin:0 0 12px}
+.cv{--accent:#9b7042;--tint:#f2e9dd;--deep:#28251f;background:#fff;color:#25231f;padding:38px;min-height:900px;font-family:Arial,sans-serif;font-size:13px;line-height:1.55;overflow-wrap:anywhere}
+.cv h1{font-size:31px;line-height:1.1;margin:0 0 6px;color:inherit}.cv .role{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:1.1px;text-transform:uppercase;margin:0 0 9px}.cv .contact{font-size:11px;color:#706b63;line-height:1.7}.cv .photo{width:112px;height:126px;object-fit:cover;display:none}.cv .photo.show{display:block}.cv .sec{margin:22px 0 0;break-inside:avoid}.cv .sec h3{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin:0 0 8px;padding:0 0 6px;border-bottom:1px solid var(--accent)}.cv .sec p{font-size:12px;line-height:1.65;white-space:pre-line;margin:0}.cv .head{margin-bottom:18px}.cv .tag{display:inline-block;background:var(--tint);color:var(--deep);padding:5px 9px;border-radius:20px;margin:3px 4px 3px 0;font-size:11px}
+.cv.t1{--accent:#9a713e;--tint:#f3eadc;padding:40px}.cv.t1 .head{border-bottom:2px solid var(--accent);padding-bottom:18px}
+.cv.t2{--accent:#47745f;--tint:#e6efe9;padding:0;display:grid;grid-template-columns:34% 1fr}.cv.t2 .side{background:#e6efe9;padding:34px 23px}.cv.t2 .main{padding:38px 32px}.cv.t2 .photo{width:100%;height:150px;object-fit:cover;margin-bottom:20px}
+.cv.t3{--accent:#a45d45;--tint:#f6e8e2;padding:0;display:grid;grid-template-columns:1fr 33%}.cv.t3 .main{padding:38px 30px}.cv.t3 .side{background:#f6e8e2;padding:34px 22px}.cv.t3 .photo{width:100%;height:150px;object-fit:cover;margin-bottom:18px}
+.cv.t4{--accent:#7c6283;--tint:#f0eaf2;text-align:center;padding:48px 54px;font-family:Georgia,serif}.cv.t4 .head{padding-bottom:22px;border-bottom:1px solid #d9cddd}.cv.t4 .photo{width:118px;height:118px;border-radius:50%;object-fit:cover;margin:0 auto 15px}.cv.t4 .sec{text-align:left}
+.cv.t5{--accent:#d4b27c;--tint:#f5ead8;padding:0}.cv.t5 .head{background:#252b3a;color:#fff;padding:38px 40px}.cv.t5 .contact{color:#e5e2dc}.cv.t5 .role{color:#e2bd82}.cv.t5 .body{padding:0 40px 40px}
+.cv.t6{--accent:#287f8a;--tint:#e2f0f1;padding:42px 45px}.cv.t6 .head{border-left:8px solid var(--accent);padding:8px 0 12px 20px}.cv.t6 .sec{border-left:2px solid #b9d5d8;padding:0 0 5px 20px;margin-left:8px;position:relative}.cv.t6 .sec:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--accent);position:absolute;left:-6px;top:2px}
+.cv.t7{--accent:#9b4c62;--tint:#f6e8ed;padding:36px}.cv.t7 .head{display:grid;grid-template-columns:1fr auto;align-items:center;background:#f6e8ed;padding:20px}.cv.t7 .photo{width:95px;height:110px;object-fit:cover}
+.cv.t8{--accent:#4d647f;--tint:#e9eef5;padding:50px 54px;font-family:Arial,sans-serif}.cv.t8 h1{font-size:37px;letter-spacing:-1px}.cv.t8 .head{padding-bottom:24px}.cv.t8 .sec h3{border:0;border-bottom:3px solid #4d647f}
+.cv.t9{--accent:#bd713b;--tint:#fbede2;padding:0 0 40px 30px;border-left:15px solid #bd713b}.cv.t9 .head{padding:42px 30px 22px 10px}.cv.t9 .body{padding:0 30px 0 10px}
+.cv.t10{--accent:#637b50;--tint:#edf1e7;padding:40px}.cv.t10 .head{display:grid;grid-template-columns:125px 1fr;gap:22px;align-items:center;background:#edf1e7;padding:18px}.cv.t10 .photo{width:125px;height:135px;object-fit:cover}
+.cv.t11{--accent:#a17a42;--tint:#f4eddf;padding:35px;border:1px solid #d8c8aa}.cv.t11 .head{display:flex;flex-direction:column-reverse;align-items:flex-start;border-bottom:4px double var(--accent);padding-bottom:20px}.cv.t11 .photo{width:90px;height:90px;border-radius:50%;object-fit:cover;margin-bottom:12px}
+.cv.t12{--accent:#387c71;--tint:#e6f1ed;padding:0}.cv.t12 .head{background:#387c71;color:white;padding:38px}.cv.t12 .role{color:#d7eee7}.cv.t12 .contact{color:#e7f1ed}.cv.t12 .body{padding:0 38px 40px}.cv.t12 .tag{background:#e6f1ed}
+.cv.t13{--accent:#805a3b;--tint:#f2e9df;padding:48px 55px;font-family:Georgia,serif}.cv.t13 .head{border-top:7px solid #805a3b;padding-top:20px}.cv.t13 h1{font-size:38px}
+.cv.t14{--accent:#536b8b;--tint:#e9eef5;padding:35px}.cv.t14 .head{background:#e9eef5;padding:22px;border-radius:12px}.cv.t14 .sec{background:#f7f9fb;border:1px solid #e1e7ef;border-radius:10px;padding:15px;margin-top:13px}.cv.t14 .sec h3{border:0}
+.cv.t15{--accent:#d6b47d;--tint:#e9e5de;padding:0;display:grid;grid-template-columns:36% 1fr}.cv.t15 .side{background:#30343b;color:white;padding:35px 24px}.cv.t15 .side .contact{color:#e5e2dc}.cv.t15 .side .sec h3{color:#e2c38e}.cv.t15 .main{padding:38px 30px}.cv.t15 .photo{width:100%;height:145px;object-fit:cover;margin-bottom:16px}
+.cv.t16{--accent:#9d5367;--tint:#f6e9ee;padding:0}.cv.t16 .head{background:linear-gradient(110deg,#9d5367 0 12px,#f6e9ee 12px);padding:40px 38px}.cv.t16 .body{padding:0 38px 38px}
+.cv.t17{--accent:#4d6d8a;--tint:#eaf0f5;padding:42px;font-family:Georgia,serif}.cv.t17 .head{display:flex;justify-content:space-between;gap:20px;border-bottom:3px double var(--accent);padding-bottom:20px}.cv.t17 .photo{width:90px;height:105px;object-fit:cover}
+.cv.t18{--accent:#9a754d;--tint:#f2e9dc;padding:44px 52px;text-align:center}.cv.t18 .head{border-bottom:1px solid #d7c4a8;padding-bottom:22px}.cv.t18 .photo{width:105px;height:105px;border-radius:50%;object-fit:cover;margin:0 auto 14px}.cv.t18 .sec{text-align:left}
+.cv.t19{--accent:#526b58;--tint:#e9f0e9;padding:0;display:grid;grid-template-columns:27% 1fr}.cv.t19 .side{background:#e9f0e9;padding:40px 19px}.cv.t19 .main{padding:38px 28px}.cv.t19 .photo{width:100%;height:120px;object-fit:cover;margin-bottom:18px}.cv.t19 h1{font-size:27px}
+.cv.t20{--accent:#a47c37;--tint:#f5efdf;padding:45px;border:8px solid #2e2b26;outline:2px solid #a47c37;outline-offset:-17px}.cv.t20 .head{text-align:center;padding:15px 15px 22px;border-bottom:1px solid #cbb98e}.cv.t20 .photo{width:88px;height:88px;border-radius:50%;object-fit:cover;margin:0 auto 12px}
+footer{text-align:center;padding:24px;color:#898174;font-size:12px}
+@media(max-width:950px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.editor-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.wrap{padding:17px 11px 40px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{height:225px;padding:9px}.thumb .cv{height:207px;min-height:207px;padding:9px!important}.cardinfo{padding:10px}.cardinfo b{font-size:12px}.cardinfo p{font-size:10px}.two{grid-template-columns:1fr}.formbox,.livebox{padding:13px}.sample-stage{padding:10px}.sample-stage .cv,.preview-own .cv{min-height:750px}.cv{padding:22px;font-size:11px}.cv h1{font-size:24px}.cv .sec{margin-top:15px}.cv.t2 .side,.cv.t15 .side,.cv.t19 .side{padding:18px 12px}.cv.t2 .main,.cv.t3 .main,.cv.t15 .main,.cv.t19 .main{padding:20px 14px}.cv.t3 .side{padding:18px 12px}.cv.t5 .head{padding:24px}.cv.t5 .body,.cv.t12 .body,.cv.t16 .body{padding:0 22px 25px}.cv.t12 .head{padding:25px}.cv.t13{padding:25px}.cv.t20{padding:28px}.cv.t4,.cv.t8,.cv.t18{padding:25px}}
+@media print{body{background:#fff}.top,footer,.no-print,#galleryView,#sampleView,#editorView{display:none!important}#ownPreviewView{display:block!important}.wrap{padding:0;max-width:none}.preview-own{padding:0;background:#fff}.preview-own .cv{box-shadow:none;max-width:none;min-height:0}.cv{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
 </style>
 </head>
 <body>
-<header class="top"><div class="brand">WAHII CV MAKER</div><p>Simple CVs. Professional first impressions.</p></header>
+<header class="top"><div class="brand">WAHII CV MAKER</div><p>Simple to make. Professional to share.</p></header>
 <main class="wrap">
 <section id="galleryView">
-<div class="intro"><h1>Choose a CV that looks like you.</h1><p>See the full design first. Pick your favourite, add a few details, and make your CV.</p></div>
-<div class="section-title"><h2>Explore CV designs</h2><span>20 different layouts · Photo optional</span></div>
+<div class="intro"><h1>Your next opportunity starts here.</h1><p>Choose a design, see the full sample, then create your own CV in a few easy steps.</p></div>
+<div class="bar"><h2>Choose your CV design</h2><small>20 unique designs · Profile photo optional</small></div>
 <div class="gallery" id="gallery"></div>
 </section>
-<section id="sampleView">
-<div class="sample-actions"><button class="soft" id="sampleBack">← All designs</button><div><strong id="sampleTitle">Template sample</strong></div><button class="gold" id="useTemplate">Make CV in this design →</button></div>
-<div class="sample-large-wrap"><div id="largeSample" class="sample-large"></div></div>
+<section id="sampleView" class="view">
+<div class="actionbar"><button class="light" id="sampleBack">← All designs</button><h2 id="sampleTitle">CV sample</h2><button class="gold" id="useTemplate">Use this design</button></div>
+<p class="preview-instruction">This is a full sample CV. See the layout before choosing it.</p>
+<div class="sample-stage"><div id="sampleCanvas"></div></div>
 </section>
-<section id="editorView">
-<div class="toolbar no-print"><div><button class="soft" id="backBtn">← All designs</button></div><h2 id="chosenTitle">Your CV</h2><button class="gold" id="downloadBtn">Download PDF</button></div>
+<section id="editorView" class="view">
+<div class="actionbar no-print"><button class="light" id="editorBack">← Change design</button><h2 id="editorTitle">Create your CV</h2><span></span></div>
 <div class="editor-grid">
-<div class="formbox no-print">
-<h3>Make your CV</h3>
-<p class="hint">Only fill in what you want. You can leave any field empty.</p>
-<div class="field"><label for="fullName">Your name</label><input id="fullName" placeholder="e.g. Ali Khan"></div>
-<div class="field"><label for="profession">What work do you do?</label><input id="profession" placeholder="e.g. Driver, Teacher, Electrician"></div>
-<div class="two-fields"><div class="field"><label for="phone">Phone</label><input id="phone" placeholder="+92..."></div><div class="field"><label for="email">Email (optional)</label><input id="email" type="email" placeholder="name@email.com"></div></div>
-<div class="field"><label for="location">City</label><input id="location" placeholder="Your city"></div>
-<div class="field"><label>Profile photo (optional)</label><div class="photo-row"><img id="photoThumb" class="photo-thumb" alt="Photo preview"><input id="photoInput" type="file" accept="image/*"></div><div class="hint">Only a profile picture is needed. No document uploads.</div></div>
-<div class="field"><label for="about">A few words about yourself (optional)</label><textarea id="about" placeholder="A short introduction..."></textarea></div>
-<div class="field"><label for="experience">Work experience (optional)</label><textarea id="experience" placeholder="Where have you worked? What did you do?"></textarea></div>
-<div class="field"><label for="education">Education (optional)</label><textarea id="education" placeholder="Your school, qualification or course"></textarea></div>
-<div class="field"><label for="skills">Skills (optional)</label><textarea id="skills" placeholder="e.g. Driving, Customer service, MS Office"></textarea></div>
-<details><summary style="cursor:pointer;font-size:13px;font-weight:bold;margin:10px 0">＋ Add more (optional)</summary>
+<div class="formbox no-print"><h3>Enter your details</h3><p class="hint">Keep it simple. Fill in only the details you want. No document uploads are needed.</p>
+<div class="field"><label for="name">Full name</label><input id="name" placeholder="Your name"></div>
+<div class="field"><label for="job">Job title / Work</label><input id="job" placeholder="e.g. Driver, Teacher, Shop Assistant"></div>
+<div class="two"><div class="field"><label for="phone">Phone</label><input id="phone" placeholder="+92..."></div><div class="field"><label for="city">City</label><input id="city" placeholder="Your city"></div></div>
+<div class="field"><label for="email">Email (optional)</label><input id="email" type="email" placeholder="you@example.com"></div>
+<div class="field"><label for="photo">Profile photo (optional)</label><div class="photo-line"><img id="photoThumb" class="photo-thumb" alt=""><input id="photo" type="file" accept="image/*"></div><p class="hint">Upload only your profile picture. Do not upload documents.</p></div>
+<div class="field"><label for="experience">Work experience (optional)</label><textarea id="experience" placeholder="Where did you work? What work did you do?"></textarea></div>
+<div class="field"><label for="education">Education (optional)</label><textarea id="education" placeholder="School, college, course or qualification"></textarea></div>
+<div class="field"><label for="skills">Skills (optional)</label><textarea id="skills" placeholder="e.g. Driving, cooking, computer, communication"></textarea></div>
+<details><summary style="font-weight:bold;font-size:13px;cursor:pointer;margin:12px 0">＋ Add more (optional)</summary>
+<div class="field"><label for="about">Short profile</label><textarea id="about" placeholder="A few words about yourself"></textarea></div>
 <div class="field"><label for="languages">Languages</label><textarea id="languages" placeholder="Languages you speak"></textarea></div>
-<div class="field"><label for="projects">Projects or work samples</label><textarea id="projects" placeholder="A project, website, work sample or achievement"></textarea></div>
+<div class="field"><label for="extra">Other work / achievements</label><textarea id="extra" placeholder="Anything else you want employers to know"></textarea></div>
 </details>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="gold" id="downloadBtn2">Download CV as PDF</button><button class="soft" id="clearBtn">Clear</button></div>
-<p class="hint">Tip: Your CV preview updates while you type. To save as PDF, choose “Save as PDF” in the print window.</p>
+<button class="gold" id="previewMine" style="width:100%;margin-top:8px">Preview my CV →</button>
+<p class="hint">You will see your complete CV before downloading it.</p>
 </div>
-<div class="previewbox"><h3>Live CV preview</h3><article id="cvPaper" class="cv-paper layout-1">
-<div class="cv-head"><img id="cvPhoto" class="cv-photo" alt="Profile photo"><h1 class="cv-name" id="cvName">Your Name</h1><p class="cv-role" id="cvRole">Your profession</p><p class="cv-contact" id="cvContact"></p></div><div class="cv-body" id="cvBody"></div>
-</article></div>
+<div class="livebox"><h3>Live preview</h3><p class="preview-instruction">Your CV changes as you type.</p><div class="preview-own"><div id="liveCanvas"></div></div><button class="gold no-print" id="previewMine2" style="width:100%;margin-top:12px">Preview my CV →</button></div>
 </div>
+</section>
+<section id="ownPreviewView" class="view">
+<div class="actionbar no-print"><button class="light" id="backEdit">← Edit details</button><h2>Your finished CV preview</h2><button class="gold" id="downloadPDF">Download PDF</button></div>
+<p class="preview-instruction no-print">Check your CV carefully. If you want to change anything, choose Edit details.</p>
+<div class="preview-own"><div id="finalCanvas"></div></div>
+<div class="no-print" style="text-align:center;margin:18px"><button class="gold" id="downloadPDF2">Download / Save as PDF</button></div>
 </section>
 </main>
-<footer>WAHII CV MAKER · Build a CV that opens doors</footer>
+<footer>WAHII CV MAKER · Your skills. Your story. Your next step.</footer>
 <script>
-const designs=[
-{name:"Clean Classic",desc:"A simple, timeless one-column CV.",kind:"classic"},
-{name:"Modern Gold",desc:"A polished layout with a refined gold accent.",kind:"gold"},
-{name:"Centered Profile",desc:"Centered name and photo for a balanced look.",kind:"center"},
-{name:"Academic Formal",desc:"Traditional serif styling for academic roles.",kind:"academic"},
-{name:"Dark Header",desc:"A bold dark header with warm highlights.",kind:"dark"},
-{name:"Left Accent",desc:"A strong side accent and clear sections.",kind:"left"},
-{name:"Traditional",desc:"Formal typography and classic dividers.",kind:"traditional"},
-{name:"Minimal Line",desc:"Clean spacing with a modern top rule.",kind:"minimal"},
-{name:"Executive",desc:"Confident typography for experienced professionals.",kind:"executive"},
-{name:"Warm Editorial",desc:"An elegant, editorial-inspired paper style.",kind:"editorial"},
-{name:"Soft Panel",desc:"Soft neutral header panel and easy reading.",kind:"panel"},
-{name:"Right Edge",desc:"A distinctive right-side accent.",kind:"right"},
-{name:"Creative Type",desc:"Expressive typography for creative work.",kind:"creative"},
-{name:"Rounded Modern",desc:"A gentle rounded frame and clean hierarchy.",kind:"rounded"},
-{name:"Section Blocks",desc:"Clearly separated sections for quick scanning.",kind:"blocks"},
-{name:"Scholar",desc:"A refined traditional layout for study and teaching.",kind:"scholar"},
-{name:"Bold Divider",desc:"Strong horizontal dividers and compact sections.",kind:"divider"},
-{name:"Warm Minimal",desc:"Soft paper tone with a restrained accent.",kind:"warm"},
-{name:"Photo First",desc:"A photo-led profile layout with name below.",kind:"photo"},
-{name:"Premium Frame",desc:"A framed, premium presentation.",kind:"frame"}
+const templates=[
+{name:"Classic Professional",desc:"Traditional one-column layout",layout:1},
+{name:"Green Sidebar",desc:"Modern left panel with clear sections",layout:2},
+{name:"Terracotta Split",desc:"Right-side profile and contact panel",layout:3},
+{name:"Centered Elegant",desc:"Centered photo and refined typography",layout:4},
+{name:"Midnight Executive",desc:"Dark premium header with gold details",layout:5},
+{name:"Career Timeline",desc:"Timeline-inspired experience layout",layout:6},
+{name:"Rose Modern",desc:"Soft rose header and balanced columns",layout:7},
+{name:"Blue Minimal",desc:"Large typography and crisp dividers",layout:8},
+{name:"Copper Edge",desc:"Strong copper side rail",layout:9},
+{name:"Olive Profile",desc:"Photo and introduction side by side",layout:10},
+{name:"Heritage",desc:"Double-line frame and classic portrait",layout:11},
+{name:"Teal Header",desc:"Full-width teal header",layout:12},
+{name:"Editorial Serif",desc:"Magazine-inspired serif design",layout:13},
+{name:"Professional Cards",desc:"Separate information panels",layout:14},
+{name:"Charcoal Sidebar",desc:"Dark sidebar with light main area",layout:15},
+{name:"Rose Block",desc:"Bold color-block profile header",layout:16},
+{name:"Blue Heritage",desc:"Formal two-part heading",layout:17},
+{name:"Portrait Center",desc:"Centered circular portrait",layout:18},
+{name:"Compact Green",desc:"Narrow information rail",layout:19},
+{name:"Signature Frame",desc:"Distinctive framed premium page",layout:20}
 ];
-let selected=1,photoUrl="";
+let chosen=1,photoData="";
 const $=id=>document.getElementById(id);
-function sampleMarkup(d,i){
-const photo=(i===2||i===18)?'<div class="s-photo-circle"></div>':'<div class="s-photo-square"></div>';
-const lines='<div class="s-line"></div><div class="s-line mid"></div><div class="s-line short"></div>';
-const section=(t)=>'<div class="s-sec"><b>'+t+'</b>'+lines+'</div>';
-let head='<div>'+((i===2)?photo:(i===18?photo:''))+'<div class="s-name">ALEX MORGAN</div><div class="s-role">PROFESSIONAL TITLE</div><div class="s-contact">alex@email.com · +1 234 567 890 · City, Country</div></div>';
-let body=section('Profile')+section('Experience')+section('Education')+section('Skills');
-let c='sample';
-if([0,3,6,9,15].includes(i))c+=' s-serif';
-if(i===1||i===5||i===11||i===17)c+=' s-green';
-if(i===12)c+=' s-rust';
-if(i===13)c+=' s-plum';
-if(i===4)c+=' s-dark';
-if(i===10)c+=' s-band';
-if(i===7||i===16)c+=' s-topline';
-if(i===14)c+=' s-box';
-if(i===19)c+=' s-rule';
-if(i===2)c+=' s-center';
-if(i===5||i===11||i===17)c+=' s-lineaccent';
-if(i===8)c+=' s-number';
-if(i===18)c+=' s-center';
-if(i===1)c+=' s-accent';
-if(i===3||i===15)c+=' s-rule';
-if(i===9)c+=' s-serif';
-if(i===10)c+=' s-band';
-if(i===13)c+=' s-box';
-if(i===16)c+=' s-lineaccent';
-if(i===19)c+=' s-box';
-if(i===4)return '<div class="'+c+'"><div class="s-dark">'+head+'</div>'+body+'</div>';
-if(i===5||i===11)return '<div class="'+c+'"><div class="s-two right"><div>'+head+section('Skills')+'</div><div class="s-side">'+section('Profile')+section('Experience')+section('Education')+'</div></div></div>';
-if(i===1||i===10||i===17)return '<div class="'+c+'"><div class="s-band">'+head+'</div>'+body+'</div>';
-if(i===2||i===18)return '<div class="'+c+'">'+head+body+'</div>';
-if(i===14)return '<div class="'+c+'">'+head+'<div class="s-two"><div class="s-side">'+section('Skills')+section('Education')+'</div><div>'+section('Profile')+section('Experience')+'</div></div></div>';
-if(i===19)return '<div class="'+c+'">'+head+body+'</div>';
-if(i===8)return '<div class="'+c+'"><div class="s-number">01</div>'+head+body+'</div>';
-if(i===12||i===13)return '<div class="'+c+'"><div class="s-topline">'+head+'</div>'+body+'</div>';
-if(i===16)return '<div class="'+c+'"><div class="s-two"><div class="s-side">'+head+section('Skills')+'</div><div>'+section('Profile')+section('Experience')+section('Education')+'</div></div></div>';
-if(i===3||i===6||i===9||i===15)return '<div class="'+c+'">'+head+'<div class="s-rule">'+body+'</div></div>';
-return '<div class="'+c+'">'+head+body+'</div>';
+function section(title,value){if(!value||!value.trim())return "";return '<section class="sec"><h3>'+safe(title)+'</h3><p>'+safe(value)+'</p></section>'}
+function safe(s){return String(s||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]))}
+function sampleData(){return {name:"Alex Morgan",job:"Customer Service Professional",phone:"+1 234 567 890",city:"London, United Kingdom",email:"alex.morgan@email.com",experience:"Customer Service Assistant · Bright Retail\\n2022 – 2025\\nHelped customers, handled daily enquiries and supported the team.",education:"Diploma in Business Studies\\nCity College · 2021",skills:"Customer service · Communication · Teamwork · Microsoft Office",about:"Friendly and dependable professional with hands-on customer service experience.",languages:"English · Urdu",extra:"Recognised for reliable service and teamwork."}}
+function currentData(){return {name:$("name").value,job:$("job").value,phone:$("phone").value,city:$("city").value,email:$("email").value,experience:$("experience").value,education:$("education").value,skills:$("skills").value,about:$("about").value,languages:$("languages").value,extra:$("extra").value}}
+function secSet(d,sidebar){let h="";if(sidebar){h+=section("Contact",[d.phone,d.email,d.city].filter(Boolean).join("\\n"));h+=section("Skills",d.skills);h+=section("Education",d.education);h+=section("Languages",d.languages)}else{h+=section("Profile",d.about);h+=section("Work Experience",d.experience);h+=section("Education",d.education);h+=section("Skills",d.skills);h+=section("Languages",d.languages);h+=section("Additional",d.extra)}return h}
+function renderCV(d,num,withPhoto){
+let cls="cv t"+num, photo=withPhoto&&photoData?'<img class="photo show" src="'+photoData+'" alt="Profile photo">':'<div class="photo"></div>';
+let contact=[d.phone,d.email,d.city].filter(Boolean).map(safe).join(" &nbsp; · &nbsp; ");
+let head='<header class="head">'+photo+'<div class="identity"><h1>'+safe(d.name||"Your Name")+'</h1><p class="role">'+safe(d.job||"Professional Title")+'</p><div class="contact">'+(contact||"Phone · Email · City")+'</div></div></header>';
+let mainSections=section("Profile",d.about)+section("Work Experience",d.experience)+section("Education",d.education)+section("Skills",d.skills)+section("Languages",d.languages)+section("Additional",d.extra);
+let sideSections=section("Contact",[d.phone,d.email,d.city].filter(Boolean).join("\\n"))+section("Key Skills",d.skills)+section("Education",d.education)+section("Languages",d.languages);
+let body="";
+if([2,15,19].includes(num)){
+let sidePhoto=(withPhoto&&photoData?'<img class="photo show" src="'+photoData+'" alt="Profile photo">':'');
+if(num===2)body='<aside class="side">'+sidePhoto+'<h1>'+safe(d.name||"Your Name")+'</h1><p class="role">'+safe(d.job||"Professional Title")+'</p>'+sideSections+'</aside><div class="main">'+section("Profile",d.about)+section("Experience",d.experience)+section("Achievements",d.extra)+'</div>';
+if(num===15)body='<aside class="side">'+sidePhoto+'<h1>'+safe(d.name||"Your Name")+'</h1><p class="role">'+safe(d.job||"Professional Title")+'</p>'+sideSections+'</aside><div class="main">'+section("Professional Profile",d.about)+section("Career History",d.experience)+section("Other Details",d.extra)+'</div>';
+if(num===19)body='<aside class="side">'+sidePhoto+'<div class="contact">'+contact+'</div>'+section("Skills",d.skills)+section("Education",d.education)+section("Languages",d.languages)+'</aside><div class="main"><h1>'+safe(d.name||"Your Name")+'</h1><p class="role">'+safe(d.job||"Professional Title")+'</p>'+section("About Me",d.about)+section("Experience",d.experience)+section("Highlights",d.extra)+'</div>';
+}else if(num===3){
+body='<div class="main">'+head+section("Profile",d.about)+section("Experience",d.experience)+section("Education",d.education)+section("Achievements",d.extra)+'</div><aside class="side">'+(withPhoto&&photoData?'<img class="photo show" src="'+photoData+'">':'')+section("Contact",[d.phone,d.email,d.city].filter(Boolean).join("\\n"))+section("Skills",d.skills)+section("Languages",d.languages)+'</aside>';
+}else if(num===5){
+body='<div class="head">'+(withPhoto&&photoData?'<img class="photo show" src="'+photoData+'" style="float:right">':'')+'<h1>'+safe(d.name||"Your Name")+'</h1><p class="role">'+safe(d.job||"Professional Title")+'</p><div class="contact">'+contact+'</div></div><div class="body">'+mainSections+'</div>';
+}else if(num===7||num===10||num===11||num===17){
+body=head+mainSections;
+}else if(num===12){
+body='<div class="head">'+head+'</div><div class="body">'+section("Profile",d.about)+section("Experience",d.experience)+section("Education",d.education)+section("Skills",d.skills)+section("Languages",d.languages)+'</div>';
+}else if(num===16){
+body='<div class="head">'+head+'</div><div class="body">'+mainSections+'</div>';
+}else if(num===20){
+body='<div class="head">'+(withPhoto&&photoData?'<img class="photo show" src="'+photoData+'">':'')+'<h1>'+safe(d.name||"Your Name")+'</h1><p class="role">'+safe(d.job||"Professional Title")+'</p><div class="contact">'+contact+'</div></div>'+mainSections;
+}else if(num===4||num===18){
+body='<div class="head">'+(withPhoto&&photoData?'<img class="photo show" src="'+photoData+'">':'')+'<h1>'+safe(d.name||"Your Name")+'</h1><p class="role">'+safe(d.job||"Professional Title")+'</p><div class="contact">'+contact+'</div></div>'+mainSections;
+}else if(num===8||num===13){
+body=head+mainSections;
+}else if(num===9){
+body='<div class="head">'+head+'</div><div class="body">'+mainSections+'</div>';
+}else if(num===14){
+body=head+section("Profile",d.about)+section("Experience",d.experience)+section("Education",d.education)+section("Skills",d.skills)+section("Other",d.extra);
+}else{
+body=head+mainSections;
 }
-function renderGallery(){
-$('gallery').innerHTML=designs.map((d,i)=>'<article class="template-card"><div class="thumb"><div class="mini">'+sampleMarkup(d,i)+'</div></div><div class="card-info"><strong>'+String(i+1).padStart(2,'0')+' · '+d.name+'</strong><small>'+d.desc+'</small><button class="primary" onclick="showSample('+i+')">View full sample</button></div></article>').join('');
+return '<article class="'+cls+'">'+body+'</article>';
 }
-function showSample(i){
-selected=i+1;
-$('galleryView').style.display='none';
-$('sampleView').style.display='block';
-$('sampleTitle').textContent=String(i+1).padStart(2,'0')+' · '+designs[i].name+' — Full sample';
-$('largeSample').innerHTML=sampleMarkup(designs[i],i);
-$('largeSample').className='sample-large '+$('largeSample').firstElementChild.className;
-window.scrollTo({top:0,behavior:'smooth'});
-}
-function useSelectedTemplate(){
-$('sampleView').style.display='none';
-$('editorView').style.display='block';
-$('chosenTitle').textContent=designs[selected-1].name+' CV';
-$('cvPaper').className='cv-paper layout-'+selected;
-window.scrollTo({top:0,behavior:'smooth'});
-updateCV();
-}
-function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function addCvSection(title,val){if(!val.trim())return '';return '<section class="cv-sec"><h4>'+title+'</h4><p>'+esc(val)+'</p></section>';}
-function updateCV(){
-$('cvName').textContent=$('fullName').value.trim()||'Your Name';
-$('cvRole').textContent=$('profession').value.trim()||'Your profession';
-$('cvContact').textContent=[$('phone').value,$('email').value,$('location').value].map(x=>x.trim()).filter(Boolean).join('  ·  ');
-$('cvPhoto').style.display=photoUrl?'block':'none';if(photoUrl)$('cvPhoto').src=photoUrl;
-$('cvBody').innerHTML=addCvSection('Profile',$('about').value)+addCvSection('Work Experience',$('experience').value)+addCvSection('Education',$('education').value)+addCvSection('Skills',$('skills').value)+addCvSection('Languages',$('languages').value)+addCvSection('Projects & Achievements',$('projects').value);
-}
-['fullName','profession','phone','email','location','about','experience','education','skills','languages','projects'].forEach(id=>$(id).addEventListener('input',updateCV));
-$('photoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Please choose an image file.');return;}if(f.size>5*1024*1024){alert('Please choose a photo smaller than 5 MB.');return;}const reader=new FileReader();reader.onload=()=>{photoUrl=reader.result;$('photoThumb').src=photoUrl;$('photoThumb').style.display='block';updateCV();};reader.readAsDataURL(f);});
-$('backBtn').onclick=()=>{$('editorView').style.display='none';$('galleryView').style.display='block';window.scrollTo({top:0,behavior:'smooth'});};
-$('sampleBack').onclick=()=>{$('sampleView').style.display='none';$('galleryView').style.display='block';window.scrollTo({top:0,behavior:'smooth'});};
-$('useTemplate').onclick=useSelectedTemplate;
-function download(){window.print();}
-$('downloadBtn').onclick=download;$('downloadBtn2').onclick=download;
-$('clearBtn').onclick=()=>{if(!confirm('Clear the information you entered?'))return;['fullName','profession','phone','email','location','about','experience','education','skills','languages','projects'].forEach(id=>$(id).value='');photoUrl='';$('photoInput').value='';$('photoThumb').style.display='none';updateCV();};
-renderGallery();
+function show(id){["galleryView","sampleView","editorView","ownPreviewView"].forEach(x=>$(x).style.display=x===id?"block":"none");window.scrollTo({top:0,behavior:"smooth"})}
+function drawGallery(){ $("gallery").innerHTML=templates.map((t,i)=>'<article class="card"><div class="thumb">'+renderCV(sampleData(),t.layout,false)+'</div><div class="cardinfo"><b>'+String(i+1).padStart(2,"0")+' · '+t.name+'</b><p>'+t.desc+'</p><button class="primary" onclick="openSample('+t.layout+')">View full design</button></div></article>').join("")}
+function openSample(n){chosen=n;$("sampleTitle").textContent=templates[n-1].name+" · Full sample";$("sampleCanvas").innerHTML=renderCV(sampleData(),n,false);show("sampleView")}
+function openEditor(){ $("editorTitle").textContent=templates[chosen-1].name+" · Make your CV";show("editorView");updateLive()}
+function updateLive(){let d=currentData();$("liveCanvas").innerHTML=renderCV(d,chosen,true)}
+function previewMine(){updateLive();$("finalCanvas").innerHTML=renderCV(currentData(),chosen,true);show("ownPreviewView")}
+function download(){window.print()}
+$("sampleBack").onclick=()=>show("galleryView");$("useTemplate").onclick=openEditor;$("editorBack").onclick=()=>show("sampleView");$("previewMine").onclick=previewMine;$("previewMine2").onclick=previewMine;$("backEdit").onclick=()=>show("editorView");$("downloadPDF").onclick=download;$("downloadPDF2").onclick=download;
+["name","job","phone","city","email","experience","education","skills","about","languages","extra"].forEach(id=>$(id).addEventListener("input",updateLive));
+$("photo").addEventListener("change",e=>{let f=e.target.files&&e.target.files[0];if(!f)return;if(!f.type.startsWith("image/")){alert("Please choose an image.");return}if(f.size>5*1024*1024){alert("Please use a photo smaller than 5 MB.");e.target.value="";return}let reader=new FileReader();reader.onload=()=>{photoData=reader.result;$("photoThumb").src=photoData;$("photoThumb").style.display="block";updateLive()};reader.readAsDataURL(f)});
+drawGallery();
 </script>
-</body>
-</html>
+</body></html>
