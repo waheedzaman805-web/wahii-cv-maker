@@ -1,256 +1,151 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>WAHII CV MAKER</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#29251f">
+<title>WAHII CV MAKER | Professional CV Builder</title>
 <style>
-:root{--gold:#b58a45;--ink:#25231f;--cream:#f7f3eb;--white:#fff}
-*{box-sizing:border-box}
-body{margin:0;background:var(--cream);color:var(--ink);font-family:Arial,sans-serif}
-header{background:#24221e;color:white;padding:22px 16px;text-align:center}
-header h1{margin:0;color:#e3c38a;letter-spacing:2px}
-header p{margin:8px 0 0;color:#ddd}
-main{max-width:1150px;margin:auto;padding:18px}
-.panel{background:white;border:1px solid #e8dfd0;border-radius:14px;padding:18px;margin-bottom:18px}
-h2{font-size:20px;margin-top:0}
-h3{font-size:16px}
-input,textarea,select{width:100%;padding:11px;margin:6px 0 12px;border:1px solid #d9d1c5;border-radius:8px;font:inherit;background:#fff}
-textarea{min-height:75px;resize:vertical}
-label{font-size:13px;font-weight:bold}
-button{border:0;border-radius:8px;padding:12px 17px;background:#292720;color:white;font-weight:bold;cursor:pointer;margin:4px}
-button.gold{background:var(--gold);color:#fff}
-button.light{background:#eee8dc;color:#292720}
-.templates{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:9px}
-.template{padding:13px 8px;border:1px solid #ddd2c0;border-radius:10px;background:#faf8f3;text-align:center;cursor:pointer;font-size:13px}
-.template.active{border:2px solid var(--gold);background:#f5ead5}
-.template b{display:block;margin-bottom:5px}
-.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}
-#photoPreview{width:100px;height:110px;object-fit:cover;border-radius:8px;border:2px solid #d6bd91;display:none;margin:8px 0}
-#cv{background:white;min-height:600px;padding:35px;margin:12px auto;max-width:800px;box-shadow:0 3px 18px #0001;color:#282620;overflow-wrap:anywhere}
-.cvhead{display:flex;align-items:center;gap:20px;border-bottom:2px solid #b58a45;padding-bottom:20px;margin-bottom:20px}
-.cvphoto{width:110px;height:125px;object-fit:cover;border-radius:8px}
-.cvname{font-size:30px;font-weight:bold;margin:0 0 7px}
-.cvtitle{color:#9b753c;margin:0}
-.cvsection{margin:20px 0}
-.cvsection h3{font-size:14px;text-transform:uppercase;letter-spacing:2px;border-bottom:1px solid #c9b28c;padding-bottom:7px;color:#98713a}
-.cvsection p{white-space:pre-line;line-height:1.55;margin:8px 0}
-.contact{font-size:12px;color:#555;line-height:1.8}
-#cv.no-photo .cvhead{display:block}
-.small{font-size:12px;color:#777}
-.hidden{display:none}
-footer{text-align:center;padding:25px;color:#777;font-size:12px}
-
-/* 20 distinct template styles */
-#cv.t1{font-family:Georgia,serif}
-#cv.t2{border-top:12px solid #b58a45}
-#cv.t3 .cvhead{flex-direction:row-reverse;text-align:right}
-#cv.t4{font-family:Georgia,serif;border:8px double #c4a66f}
-#cv.t5 .cvhead{background:#292720;color:white;padding:22px;margin:-35px -35px 22px}
-#cv.t5 .cvtitle{color:#e3c38a}
-#cv.t6{border-left:14px solid #b58a45}
-#cv.t7 .cvsection h3{border-bottom:3px double #333}
-#cv.t8{font-family:Arial,sans-serif;border-top:5px solid #292720}
-#cv.t9 .cvhead{border-bottom:5px solid #292720}
-#cv.t10{font-family:Georgia,serif;background:#fffdf8}
-#cv.t11 .cvhead{background:#eee8dc;padding:18px}
-#cv.t12{border-right:12px solid #b58a45}
-#cv.t13 .cvname{letter-spacing:3px;text-transform:uppercase}
-#cv.t14{border:1px solid #b58a45;border-radius:18px}
-#cv.t15 .cvsection h3{background:#eee8dc;padding:8px}
-#cv.t16{font-family:Georgia,serif;border-top:12px solid #7b684d}
-#cv.t17 .cvhead{align-items:flex-start}
-#cv.t18{background:#fbf8f1;border-left:5px solid #9b753c}
-#cv.t19 .cvname{font-size:36px}
-#cv.t20{border:5px solid #292720;outline:2px solid #b58a45;outline-offset:-11px}
-@media(max-width:600px){
- main{padding:10px}
- .formgrid{grid-template-columns:1fr}
- #cv{padding:20px;font-size:13px}
- #cv.t5 .cvhead{margin:-20px -20px 20px}
- .cvname{font-size:24px}
- .cvphoto{width:85px;height:100px}
-}
-@media print{
- body{background:white}
- header,.no-print,.panel,footer{display:none!important}
- main{padding:0}
- #cv{box-shadow:none;margin:0;max-width:none;min-height:0}
-}
+:root{--ink:#27241f;--muted:#777168;--paper:#f7f4ee;--gold:#b28a50;--line:#e8e1d5;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,Arial,sans-serif}button,input,textarea{font:inherit}button{cursor:pointer;border:0;border-radius:9px;padding:12px 17px;font-weight:700}.primary{background:#29251f;color:white}.gold{background:var(--gold);color:white}.soft{background:#eee8dc;color:#39342c}.top{background:#26231e;color:white;padding:23px 18px;text-align:center}.brand{font-family:Georgia,serif;letter-spacing:3px;color:#e4c99d;font-size:25px;font-weight:bold}.top p{color:#ddd5c8;margin:8px 0 0;font-size:13px}.wrap{max-width:1180px;margin:auto;padding:24px 17px 60px}.intro{text-align:center;margin:10px auto 25px}.intro h1{font: bold clamp(25px,4vw,38px) Georgia,serif;margin:0 0 9px}.intro p{color:var(--muted);margin:0}.section-title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:26px 0 15px}.section-title h2{font: bold 23px Georgia,serif;margin:0}.section-title span{font-size:12px;color:var(--muted)}.gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px}.template-card{background:white;border:1px solid var(--line);border-radius:13px;overflow:hidden;box-shadow:0 5px 18px #3027190b;transition:.2s}.template-card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #30271918}.thumb{background:#eae5dc;padding:13px 16px 0;min-height:270px;display:flex;align-items:flex-start;justify-content:center;overflow:hidden}.mini{width:100%;max-width:205px;height:255px;background:white;box-shadow:0 3px 12px #0002;overflow:hidden;transform-origin:top center;pointer-events:none}.card-info{padding:12px 13px 14px}.card-info strong{display:block;font-size:14px}.card-info small{display:block;color:var(--muted);margin:5px 0 10px;font-size:11px;min-height:27px}.card-info button{width:100%;padding:10px;font-size:12px}.sample{height:100%;padding:14px 12px;color:#25231f;font-family:Arial,sans-serif;font-size:6px;line-height:1.45;overflow:hidden}.sample .s-name{font-weight:800;font-size:15px;line-height:1.1;margin:0 0 4px}.sample .s-role{font-size:7px;letter-spacing:1px;color:#967343;margin-bottom:6px}.sample .s-contact{font-size:5.5px;color:#666;margin-bottom:9px}.sample .s-sec{margin:8px 0}.sample .s-sec b{display:block;font-size:7px;letter-spacing:1px;text-transform:uppercase;border-bottom:1px solid #cbb58f;padding-bottom:3px;margin-bottom:4px}.sample .s-line{height:3px;background:#ddd8cf;margin:3px 0;border-radius:2px}.sample .s-line.short{width:62%}.sample .s-line.mid{width:82%}.sample .s-photo{width:39px;height:43px;background:#e8dfd0;border-radius:3px;float:right;margin:0 0 6px 8px}.sample .s-side{background:#eee8dc;padding:9px;min-height:100%}.sample .s-two{display:grid;grid-template-columns:34% 1fr;gap:9px}.sample .s-two.right{grid-template-columns:1fr 34%}.sample .s-two.right .s-side{order:2}.sample .s-center{text-align:center}.sample .s-center .s-photo{float:none;display:block;margin:0 auto 7px;border-radius:50%}.sample .s-dark{background:#28251f;color:#fff;padding:10px;margin:-14px -12px 10px}.sample .s-dark .s-role,.sample .s-dark .s-contact{color:#e6d0a9}.sample .s-accent{border-left:5px solid #b28a50;padding-left:8px}.sample .s-band{background:#eee8dc;padding:8px;margin:0 -12px 8px}.sample .s-serif{font-family:Georgia,serif}.sample .s-serif .s-name{font-family:Georgia,serif}.sample .s-rule{border-top:3px double #9c7b4d;padding-top:7px}.sample .s-box{border:1px solid #c9b48e;padding:8px}.sample .s-green{--ac:#687a68}.sample .s-green .s-sec b{color:#687a68;border-color:#9aa996}.sample .s-rust{--ac:#a35e43}.sample .s-rust .s-sec b{color:#a35e43;border-color:#c68a70}.sample .s-plum{--ac:#796078}.sample .s-plum .s-sec b{color:#796078;border-color:#aa93a8}.sample .s-blue{--ac:#526777}.sample .s-blue .s-sec b{color:#526777;border-color:#8da0ad}.sample .s-lineaccent{border-left:3px solid var(--ac,#b28a50);padding-left:7px}.sample .s-label{display:inline-block;background:#eee8dc;padding:3px 5px;margin:2px;border-radius:2px}.sample .s-number{font-size:24px;font-family:Georgia,serif;color:#b28a50;float:right}.sample .s-topline{border-top:5px solid #29251f;margin:-14px -12px 10px;padding:10px 12px 0}.sample .s-photo-circle{width:42px;height:42px;border-radius:50%;background:#e8dfd0;float:right;margin-left:7px}.sample .s-photo-square{width:42px;height:48px;background:#e8dfd0;float:right;margin-left:7px}.sample .s-two .s-photo-square,.sample .s-two .s-photo-circle{float:none;display:block;margin:0 auto 8px}
+footer{text-align:center;padding:24px;color:#8b8478;font-size:12px}
+.hidden{display:none!important}
+#editorView{display:none} .toolbar{display:flex;gap:9px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:16px}.toolbar h2{font: bold 24px Georgia,serif;margin:0}.editor-grid{display:grid;grid-template-columns:minmax(280px,.85fr) minmax(0,1.15fr);gap:18px;align-items:start}.formbox,.previewbox{background:white;border:1px solid var(--line);border-radius:14px;padding:18px}.formbox h3,.previewbox h3{font: bold 19px Georgia,serif;margin:0 0 14px}.field{margin-bottom:12px}.field label{display:block;font-size:12px;font-weight:700;margin-bottom:5px}.field input,.field textarea{width:100%;border:1px solid #ddd5c8;border-radius:8px;padding:11px;background:#fff;color:#29251f}.field textarea{min-height:65px;resize:vertical}.field input:focus,.field textarea:focus{outline:2px solid #d9c39f;border-color:#b28a50}.two-fields{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hint{font-size:11px;color:var(--muted);margin-top:4px}.photo-row{display:flex;gap:12px;align-items:center}.photo-thumb{width:62px;height:62px;border-radius:9px;object-fit:cover;background:#eee8dc;border:1px solid var(--line);display:none}.cv-paper{background:white;min-height:650px;width:100%;max-width:690px;margin:0 auto;padding:36px;box-shadow:0 4px 22px #30271917;color:#27241f;overflow-wrap:anywhere}.cv-paper .cv-name{font: bold 30px Georgia,serif;margin:0 0 5px}.cv-paper .cv-role{font-size:13px;color:#987344;margin:0 0 8px}.cv-paper .cv-contact{font-size:11px;color:#70695f;line-height:1.6}.cv-paper .cv-photo{width:105px;height:120px;object-fit:cover;float:right;margin:0 0 12px 18px;border-radius:5px;display:none}.cv-paper .cv-sec{margin:22px 0 0;clear:both}.cv-paper .cv-sec h4{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;border-bottom:1px solid #cbb58f;padding-bottom:6px;margin:0 0 8px;color:#987344}.cv-paper .cv-sec p{white-space:pre-line;font-size:12px;line-height:1.65;margin:0}.cv-paper .cv-empty{color:#aaa;font-style:italic}.cv-paper .cv-head{border-bottom:2px solid #b28a50;padding-bottom:17px;min-height:90px}.cv-paper .cv-body{display:block}
+.cv-paper.layout-2{border-top:10px solid #b28a50}.cv-paper.layout-3 .cv-head{text-align:center}.cv-paper.layout-3 .cv-photo{float:none;display:block;margin:0 auto 12px;border-radius:50%}.cv-paper.layout-3 .cv-head{padding-bottom:20px}.cv-paper.layout-4{font-family:Georgia,serif;border:7px double #c5a66f}.cv-paper.layout-5 .cv-head{background:#29251f;color:white;padding:22px;margin:-36px -36px 20px}.cv-paper.layout-5 .cv-role,.cv-paper.layout-5 .cv-contact{color:#e6d0a9}.cv-paper.layout-6{border-left:13px solid #b28a50}.cv-paper.layout-7 .cv-sec h4{border-bottom:3px double #29251f;color:#29251f}.cv-paper.layout-8{border-top:5px solid #29251f}.cv-paper.layout-9 .cv-name{letter-spacing:2px;text-transform:uppercase}.cv-paper.layout-10{background:#fffdf8;font-family:Georgia,serif}.cv-paper.layout-11 .cv-head{background:#eee8dc;padding:18px}.cv-paper.layout-12{border-right:12px solid #b28a50}.cv-paper.layout-13 .cv-name{font: bold 34px Georgia,serif}.cv-paper.layout-14{border:1px solid #b28a50;border-radius:16px}.cv-paper.layout-15 .cv-sec h4{background:#eee8dc;padding:8px;border:0}.cv-paper.layout-16{border-top:12px solid #75634b;font-family:Georgia,serif}.cv-paper.layout-17 .cv-head{border-bottom:5px solid #29251f}.cv-paper.layout-18{background:#fbf8f1;border-left:5px solid #8c7455}.cv-paper.layout-19 .cv-head{display:flex;flex-direction:column-reverse;align-items:flex-start}.cv-paper.layout-19 .cv-photo{float:none;margin:0 0 12px}.cv-paper.layout-20{border:5px solid #29251f;outline:2px solid #b28a50;outline-offset:-11px;padding:48px}
+@media(max-width:900px){.gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.editor-grid{grid-template-columns:1fr}.previewbox{order:2}}
+@media(max-width:620px){.wrap{padding:18px 11px 40px}.gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.thumb{min-height:225px;padding:10px 9px 0}.mini{height:210px}.sample{padding:11px 9px}.sample .s-dark{margin:-11px -9px 8px}.sample .s-band{margin:0 -9px 8px}.section-title h2{font-size:20px}.editor-grid{gap:12px}.formbox,.previewbox{padding:13px}.cv-paper{padding:22px;min-height:550px}.cv-paper.layout-5 .cv-head{margin:-22px -22px 18px}.cv-paper.layout-20{padding:32px}.cv-paper .cv-name{font-size:24px}.two-fields{grid-template-columns:1fr}.top{padding:18px 12px}}
+@media print{body{background:#fff}.top,#galleryView,.formbox,.toolbar,.previewbox>h3,.no-print,footer{display:none!important}#editorView{display:block!important}.wrap{padding:0;max-width:none}.editor-grid{display:block}.previewbox{border:0;padding:0}.cv-paper{box-shadow:none;max-width:none;min-height:0;margin:0;padding:25mm 20mm}}
 </style>
 </head>
 <body>
-<header>
-<h1>WAHII CV MAKER</h1>
-<p>Create a beautiful professional CV in minutes</p>
-</header>
-
-<main>
-<section class="panel no-print">
-<h2>1. Choose Your CV Design</h2>
-<p class="small">Select any design. Your information will remain saved while switching templates.</p>
-<div class="templates" id="templates"></div>
+<header class="top"><div class="brand">WAHII CV MAKER</div><p>Simple CVs. Professional first impressions.</p></header>
+<main class="wrap">
+<section id="galleryView">
+<div class="intro"><h1>Choose a CV that looks like you.</h1><p>See the full design first. Pick your favourite, add a few details, and make your CV.</p></div>
+<div class="section-title"><h2>Explore CV designs</h2><span>20 different layouts · Photo optional</span></div>
+<div class="gallery" id="gallery"></div>
 </section>
-
-<section class="panel no-print">
-<h2>2. Personal Information</h2>
-<div class="formgrid">
-<div><label>Full Name</label><input id="name" placeholder="Your full name"></div>
-<div><label>Professional Title</label><input id="job" placeholder="e.g. Web Developer"></div>
-<div><label>Phone Number</label><input id="phone" placeholder="+92 ..."></div>
-<div><label>Email Address</label><input id="email" type="email" placeholder="your@email.com"></div>
-<div><label>City / Country</label><input id="city" placeholder="Bannu, Pakistan"></div>
-<div><label>Father's Name (Optional)</label><input id="father" placeholder="Father's name"></div>
+<section id="editorView">
+<div class="toolbar no-print"><div><button class="soft" id="backBtn">← All designs</button></div><h2 id="chosenTitle">Your CV</h2><button class="gold" id="downloadBtn">Download PDF</button></div>
+<div class="editor-grid">
+<div class="formbox no-print">
+<h3>Make your CV</h3>
+<p class="hint">Only fill in what you want. You can leave any field empty.</p>
+<div class="field"><label for="fullName">Your name</label><input id="fullName" placeholder="e.g. Ali Khan"></div>
+<div class="field"><label for="profession">What work do you do?</label><input id="profession" placeholder="e.g. Driver, Teacher, Electrician"></div>
+<div class="two-fields"><div class="field"><label for="phone">Phone</label><input id="phone" placeholder="+92..."></div><div class="field"><label for="email">Email (optional)</label><input id="email" type="email" placeholder="name@email.com"></div></div>
+<div class="field"><label for="location">City</label><input id="location" placeholder="Your city"></div>
+<div class="field"><label>Profile photo (optional)</label><div class="photo-row"><img id="photoThumb" class="photo-thumb" alt="Photo preview"><input id="photoInput" type="file" accept="image/*"></div><div class="hint">Only a profile picture is needed. No document uploads.</div></div>
+<div class="field"><label for="about">A few words about yourself (optional)</label><textarea id="about" placeholder="A short introduction..."></textarea></div>
+<div class="field"><label for="experience">Work experience (optional)</label><textarea id="experience" placeholder="Where have you worked? What did you do?"></textarea></div>
+<div class="field"><label for="education">Education (optional)</label><textarea id="education" placeholder="Your school, qualification or course"></textarea></div>
+<div class="field"><label for="skills">Skills (optional)</label><textarea id="skills" placeholder="e.g. Driving, Customer service, MS Office"></textarea></div>
+<details><summary style="cursor:pointer;font-size:13px;font-weight:bold;margin:10px 0">＋ Add more (optional)</summary>
+<div class="field"><label for="languages">Languages</label><textarea id="languages" placeholder="Languages you speak"></textarea></div>
+<div class="field"><label for="projects">Projects or work samples</label><textarea id="projects" placeholder="A project, website, work sample or achievement"></textarea></div>
+</details>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="gold" id="downloadBtn2">Download CV as PDF</button><button class="soft" id="clearBtn">Clear</button></div>
+<p class="hint">Tip: Your CV preview updates while you type. To save as PDF, choose “Save as PDF” in the print window.</p>
 </div>
-<label>Profile Photo (Optional)</label>
-<input id="photo" type="file" accept="image/*">
-<img id="photoPreview" alt="Your profile photo preview">
-<label>Professional Profile / About Me</label>
-<textarea id="profile" placeholder="Write a short professional introduction..."></textarea>
-</section>
-
-<section class="panel no-print">
-<h2>3. Education</h2>
-<label>Latest / Highest Qualification</label>
-<input id="education" placeholder="e.g. Intermediate (FSc), BS Computer Science">
-<label>Institution / College / University</label>
-<input id="institution" placeholder="Institution name">
-<div class="formgrid">
-<div><label>Completion Year</label><input id="year" placeholder="e.g. 2025"></div>
-<div><label>Marks / Percentage (Optional)</label><input id="marks" placeholder="e.g. 75%"></div>
+<div class="previewbox"><h3>Live CV preview</h3><article id="cvPaper" class="cv-paper layout-1">
+<div class="cv-head"><img id="cvPhoto" class="cv-photo" alt="Profile photo"><h1 class="cv-name" id="cvName">Your Name</h1><p class="cv-role" id="cvRole">Your profession</p><p class="cv-contact" id="cvContact"></p></div><div class="cv-body" id="cvBody"></div>
+</article></div>
 </div>
-<label>Other Education (Optional)</label>
-<textarea id="otherEducation" placeholder="Add previous qualifications if needed..."></textarea>
-</section>
-
-<section class="panel no-print">
-<h2>4. Experience & Skills</h2>
-<label>Work Experience</label>
-<textarea id="experience" placeholder="Job title, company, dates and responsibilities..."></textarea>
-<label>Skills</label>
-<textarea id="skills" placeholder="e.g. HTML, Communication, Graphic Design"></textarea>
-<label>Languages</label>
-<textarea id="languages" placeholder="e.g. Urdu, English, Pashto"></textarea>
-</section>
-
-<section class="panel no-print">
-<h2>5. Projects & Portfolio</h2>
-<label>Projects / Work Samples</label>
-<textarea id="projects" placeholder="Project name, description and link. Add GitHub, website, apps or creative work..."></textarea>
-<label>Certifications / Awards</label>
-<textarea id="certificates" placeholder="Certificates, courses, awards..."></textarea>
-<label>Additional Information (Optional)</label>
-<textarea id="extra" placeholder="Any other relevant information..."></textarea>
-</section>
-
-<section class="panel no-print">
-<h2>6. Your CV Preview</h2>
-<p class="small">Your CV updates automatically as you type.</p>
-<button class="gold" onclick="window.print()">Download / Save as PDF</button>
-<button class="light" onclick="clearForm()">Clear Form</button>
-</section>
-
-<section id="cv" class="t1">
-<div class="cvhead">
-<img class="cvphoto hidden" id="cvphoto" alt="Profile photo">
-<div>
-<h1 class="cvname" id="out-name">Your Name</h1>
-<p class="cvtitle" id="out-job">Professional Title</p>
-<p class="contact" id="out-contact"></p>
-</div>
-</div>
-<div id="sections"></div>
 </section>
 </main>
-
-<footer>WAHII CV MAKER · Create your professional future</footer>
-
+<footer>WAHII CV MAKER · Build a CV that opens doors</footer>
 <script>
 const designs=[
-"Classic Professional","Elegant Gold","Modern Reverse","Academic Prestige",
-"Black Header","Golden Sidebar","Traditional Formal","Minimal Clean",
-"Executive Bold","Elegant Serif","Soft Neutral","Right Accent",
-"Creative Letter","Rounded Modern","Structured Blocks","Classic Scholar",
-"Modern Compact","Warm Minimal","Strong Profile","Premium Frame"
+{name:"Clean Classic",desc:"A simple, timeless one-column CV.",kind:"classic"},
+{name:"Modern Gold",desc:"A polished layout with a refined gold accent.",kind:"gold"},
+{name:"Centered Profile",desc:"Centered name and photo for a balanced look.",kind:"center"},
+{name:"Academic Formal",desc:"Traditional serif styling for academic roles.",kind:"academic"},
+{name:"Dark Header",desc:"A bold dark header with warm highlights.",kind:"dark"},
+{name:"Left Accent",desc:"A strong side accent and clear sections.",kind:"left"},
+{name:"Traditional",desc:"Formal typography and classic dividers.",kind:"traditional"},
+{name:"Minimal Line",desc:"Clean spacing with a modern top rule.",kind:"minimal"},
+{name:"Executive",desc:"Confident typography for experienced professionals.",kind:"executive"},
+{name:"Warm Editorial",desc:"An elegant, editorial-inspired paper style.",kind:"editorial"},
+{name:"Soft Panel",desc:"Soft neutral header panel and easy reading.",kind:"panel"},
+{name:"Right Edge",desc:"A distinctive right-side accent.",kind:"right"},
+{name:"Creative Type",desc:"Expressive typography for creative work.",kind:"creative"},
+{name:"Rounded Modern",desc:"A gentle rounded frame and clean hierarchy.",kind:"rounded"},
+{name:"Section Blocks",desc:"Clearly separated sections for quick scanning.",kind:"blocks"},
+{name:"Scholar",desc:"A refined traditional layout for study and teaching.",kind:"scholar"},
+{name:"Bold Divider",desc:"Strong horizontal dividers and compact sections.",kind:"divider"},
+{name:"Warm Minimal",desc:"Soft paper tone with a restrained accent.",kind:"warm"},
+{name:"Photo First",desc:"A photo-led profile layout with name below.",kind:"photo"},
+{name:"Premium Frame",desc:"A framed, premium presentation.",kind:"frame"}
 ];
-let selected=1;
-const templates=document.getElementById("templates");
-designs.forEach((d,i)=>{
- const el=document.createElement("div");
- el.className="template"+(i===0?" active":"");
- el.innerHTML="<b>Design "+(i+1)+"</b>"+d;
- el.onclick=()=>{
-  selected=i+1;
-  document.querySelectorAll(".template").forEach(x=>x.classList.remove("active"));
-  el.classList.add("active");
-  document.getElementById("cv").className="t"+selected;
- };
- templates.appendChild(el);
-});
-
-const fields=["name","job","phone","email","city","father","profile",
-"education","institution","year","marks","otherEducation","experience",
-"skills","languages","projects","certificates","extra"];
-fields.forEach(id=>{
- document.getElementById(id).addEventListener("input",updateCV);
-});
-
-let photoData="";
-document.getElementById("photo").addEventListener("change",function(e){
- const file=e.target.files[0];
- if(!file)return;
- if(!file.type.startsWith("image/")){alert("Please select an image file.");return;}
- if(file.size>5*1024*1024){alert("Please choose a photo smaller than 5 MB.");return;}
- const reader=new FileReader();
- reader.onload=function(){
-  photoData=reader.result;
-  document.getElementById("photoPreview").src=photoData;
-  document.getElementById("photoPreview").style.display="block";
-  updateCV();
- };
- reader.readAsDataURL(file);
-});
-
-function value(id){return document.getElementById(id).value.trim();}
-function addSection(title,content){
- if(!content)return "";
- return '<section class="cvsection"><h3>'+title+'</h3><p>'+escapeHTML(content)+'</p></section>';
+let selected=1,photoUrl="";
+const $=id=>document.getElementById(id);
+function sampleMarkup(d,i){
+const photo=(i===2||i===18)?'<div class="s-photo-circle"></div>':'<div class="s-photo-square"></div>';
+const lines='<div class="s-line"></div><div class="s-line mid"></div><div class="s-line short"></div>';
+const section=(t)=>'<div class="s-sec"><b>'+t+'</b>'+lines+'</div>';
+let head='<div>'+((i===2)?photo:(i===18?photo:''))+'<div class="s-name">ALEX MORGAN</div><div class="s-role">PROFESSIONAL TITLE</div><div class="s-contact">alex@email.com · +1 234 567 890 · City, Country</div></div>';
+let body=section('Profile')+section('Experience')+section('Education')+section('Skills');
+let c='sample';
+if([0,3,6,9,15].includes(i))c+=' s-serif';
+if(i===1||i===5||i===11||i===17)c+=' s-green';
+if(i===12)c+=' s-rust';
+if(i===13)c+=' s-plum';
+if(i===4)c+=' s-dark';
+if(i===10)c+=' s-band';
+if(i===7||i===16)c+=' s-topline';
+if(i===14)c+=' s-box';
+if(i===19)c+=' s-rule';
+if(i===2)c+=' s-center';
+if(i===5||i===11||i===17)c+=' s-lineaccent';
+if(i===8)c+=' s-number';
+if(i===18)c+=' s-center';
+if(i===1)c+=' s-accent';
+if(i===3||i===15)c+=' s-rule';
+if(i===9)c+=' s-serif';
+if(i===10)c+=' s-band';
+if(i===13)c+=' s-box';
+if(i===16)c+=' s-lineaccent';
+if(i===19)c+=' s-box';
+if(i===4)return '<div class="'+c+'"><div class="s-dark">'+head+'</div>'+body+'</div>';
+if(i===5||i===11)return '<div class="'+c+'"><div class="s-two right"><div>'+head+section('Skills')+'</div><div class="s-side">'+section('Profile')+section('Experience')+section('Education')+'</div></div></div>';
+if(i===1||i===10||i===17)return '<div class="'+c+'"><div class="s-band">'+head+'</div>'+body+'</div>';
+if(i===2||i===18)return '<div class="'+c+'">'+head+body+'</div>';
+if(i===14)return '<div class="'+c+'">'+head+'<div class="s-two"><div class="s-side">'+section('Skills')+section('Education')+'</div><div>'+section('Profile')+section('Experience')+'</div></div></div>';
+if(i===19)return '<div class="'+c+'">'+head+body+'</div>';
+if(i===8)return '<div class="'+c+'"><div class="s-number">01</div>'+head+body+'</div>';
+if(i===12||i===13)return '<div class="'+c+'"><div class="s-topline">'+head+'</div>'+body+'</div>';
+if(i===16)return '<div class="'+c+'"><div class="s-two"><div class="s-side">'+head+section('Skills')+'</div><div>'+section('Profile')+section('Experience')+section('Education')+'</div></div></div>';
+if(i===3||i===6||i===9||i===15)return '<div class="'+c+'">'+head+'<div class="s-rule">'+body+'</div></div>';
+return '<div class="'+c+'">'+head+body+'</div>';
 }
-function escapeHTML(s){
- return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderGallery(){
+$('gallery').innerHTML=designs.map((d,i)=>'<article class="template-card"><div class="thumb"><div class="mini">'+sampleMarkup(d,i)+'</div></div><div class="card-info"><strong>'+String(i+1).padStart(2,'0')+' · '+d.name+'</strong><small>'+d.desc+'</small><button class="primary" onclick="showSample('+i+')">View full sample</button></div></article>').join('');
 }
-function updateCV(){
- document.getElementById("out-name").textContent=value("name")||"Your Name";
- document.getElementById("out-job").textContent=value("job")||"Professional Title";
- const contact=[value("phone"),value("email"),value("city")].filter(Boolean).join(" | ");
- document.getElementById("out-contact").textContent=contact;
- const img=document.getElementById("cvphoto");
- if(photoData){img.src=photoData;img.classList.remove("hidden");}
- else{img.classList.add("hidden");}
- document.getElementById("cv").classList.toggle("no-photo",!photoData);
- let education=[value("education"),value("institution"),value("year"),value("marks")].filter(Boolean).join(" | ");
- if(value("otherEducation"))education+=(education?"\n":"")+value("otherEducation");
- let html="";
- html+=addSection("Professional Profile",value("profile"));
- html+=addSection("Education",education);
- html+=addSection("Work Experience",value("experience"));
- html+=addSection("Skills",value("skills"));
- html+=addSection("Languages",value("languages"));
- html+=addSection("Projects & Portfolio",value("projects"));
- html+=addSection("Certifications & Awards",value("certificates"));
- html+=addSection("Additional Information",value("extra"));
- document.getElementById("sections").innerHTML=html;
-}
-function clearForm(){
- if(!confirm("Clear all CV information?"))return;
- fields.forEach(id=>document.getElementById(id).value="");
- photoData="";
- document.getElementById("photo").value="";
- document.getElementById("photoPreview").style.display="none";
- updateCV();
-}
+function showSample(i){
+selected=i+1;
+$('galleryView').style.display='none';
+$('editorView').style.display='block';
+$('chosenTitle').textContent=designs[i].name+' CV';
+$('cvPaper').className='cv-paper layout-'+selected;
+window.scrollTo({top:0,behavior:'smooth'});
 updateCV();
+}
+function esc(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function addCvSection(title,val){if(!val.trim())return '';return '<section class="cv-sec"><h4>'+title+'</h4><p>'+esc(val)+'</p></section>';}
+function updateCV(){
+$('cvName').textContent=$('fullName').value.trim()||'Your Name';
+$('cvRole').textContent=$('profession').value.trim()||'Your profession';
+$('cvContact').textContent=[$('phone').value,$('email').value,$('location').value].map(x=>x.trim()).filter(Boolean).join('  ·  ');
+$('cvPhoto').style.display=photoUrl?'block':'none';if(photoUrl)$('cvPhoto').src=photoUrl;
+$('cvBody').innerHTML=addCvSection('Profile',$('about').value)+addCvSection('Work Experience',$('experience').value)+addCvSection('Education',$('education').value)+addCvSection('Skills',$('skills').value)+addCvSection('Languages',$('languages').value)+addCvSection('Projects & Achievements',$('projects').value);
+}
+['fullName','profession','phone','email','location','about','experience','education','skills','languages','projects'].forEach(id=>$(id).addEventListener('input',updateCV));
+$('photoInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;if(!f.type.startsWith('image/')){alert('Please choose an image file.');return;}if(f.size>5*1024*1024){alert('Please choose a photo smaller than 5 MB.');return;}const reader=new FileReader();reader.onload=()=>{photoUrl=reader.result;$('photoThumb').src=photoUrl;$('photoThumb').style.display='block';updateCV();};reader.readAsDataURL(f);});
+$('backBtn').onclick=()=>{$('editorView').style.display='none';$('galleryView').style.display='block';window.scrollTo({top:0,behavior:'smooth'});};
+function download(){window.print();}
+$('downloadBtn').onclick=download;$('downloadBtn2').onclick=download;
+$('clearBtn').onclick=()=>{if(!confirm('Clear the information you entered?'))return;['fullName','profession','phone','email','location','about','experience','education','skills','languages','projects'].forEach(id=>$(id).value='');photoUrl='';$('photoInput').value='';$('photoThumb').style.display='none';updateCV();};
+renderGallery();
 </script>
 </body>
 </html>
